@@ -31,3 +31,5 @@ Received
 *And many more of similar lines.*
 
 **IMPORTANT**: These logs contains binary serialized credentials to your SQL Server! Always change your password before you send those logs to anyone.
+
+NOTE: Debugging only work with default **Tedious** driver.
