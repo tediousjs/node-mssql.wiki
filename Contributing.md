@@ -4,39 +4,8 @@
 - looks reasonable
 - does not break backwards compatibility
 
-## Compiling
+## Security notes
 
-To compile coffee sources, use:
-
-```
-npm run-script compile
-```
-
-## Testing
-
-First create configuration file `test/.mssql.json` with this content:
-
-```json
-{
-	"user": "...",
-	"password": "...",
-	"server": "localhost",
-	"database": "master"
-}
-```
-
-To run unit test, use:
-
-```shell
-npm test
-```
-
-To run specific integration tests, use:
-
-```shell
-npm run-script test-tedious
-npm run-script test-msnodesqlv8
-npm run-script test-msnodesql
-npm run-script test-tds
-npm run-script cli
-```
+- Every object/function you pass to sandbox must be contextified. Every object/function you receive from sandbox must be decontextified.
+- Every function you call cross-sandbox must be wrapped into `try/catch` and caught error must be contextified or decontextified.
+- Internals must not use any of sandbox's internal globals (like `Reflect`, `Object`, etc). Host's globals must be used instead.
