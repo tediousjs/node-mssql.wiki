@@ -18,4 +18,4 @@
         }
     });
     ```
-- Almost everything in sandbox can be messed up so use `host.Reflect.apply(host.Array.prototype.map, [], Decontextify.arguments([method]))` rather than `[].map(method)`.
+- Almost everything in sandbox can be messed up so use `host.Array.prototype.map.apply([], Decontextify.arguments([method]))` rather than `[].map(method)`.
