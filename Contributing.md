@@ -4,18 +4,39 @@
 - looks reasonable
 - does not break backwards compatibility
 
-## Security notes
+## Compiling
 
-- Every object/function you pass to sandbox must be contextified. Every object/function you receive from sandbox must be decontextified.
-- Every function you call cross-sandbox must be wrapped into `try/catch` and caught error must be contextified or decontextified.
-- Internals must not use any of sandbox's globals (`Object`, `WeakMap`, etc). Host's globals must be used instead.
-- `Reflect` must not be used at all since it changes context of arguments passed trough `construct` and `apply` methods. In sandbox `Reflect` is easily exploited with:
+To compile coffee sources, use:
 
-    ```javascript
-    Reflect.apply.__proto__ = new Proxy(function() {}, {
-        apply: (target, context, args) => {
-            args.constructor.constructor("return process");
-        }
-    });
-    ```
-- Almost everything in sandbox can be messed up so use `host.Array.prototype.map.apply([], Decontextify.arguments([method]))` rather than `[].map(method)`.
+```
+npm run-script compile
+```
+
+## Testing
+
+First create configuration file `test/.mssql.json` with this content:
+
+```json
+{
+	"user": "...",
+	"password": "...",
+	"server": "localhost",
+	"database": "master"
+}
+```
+
+To run unit test, use:
+
+```shell
+npm test
+```
+
+To run specific integration tests, use:
+
+```shell
+npm run-script test-tedious
+npm run-script test-msnodesqlv8
+npm run-script test-msnodesql
+npm run-script test-tds
+npm run-script cli
+```
