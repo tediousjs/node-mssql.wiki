@@ -4,14 +4,6 @@
 - looks reasonable
 - does not break backwards compatibility
 
-## Compiling
-
-To compile coffee sources, use:
-
-```
-npm run-script compile
-```
-
 ## Testing
 
 First create configuration file `test/.mssql.json` with this content:
@@ -36,7 +28,5 @@ To run specific integration tests, use:
 ```shell
 npm run-script test-tedious
 npm run-script test-msnodesqlv8
-npm run-script test-msnodesql
-npm run-script test-tds
 npm run-script cli
 ```
