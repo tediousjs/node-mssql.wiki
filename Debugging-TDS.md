@@ -1,4 +1,4 @@
-First, enable debugging in your config.
+Enable debugging in your config.
 
 ```javascript
 var config = {
@@ -10,7 +10,17 @@ var config = {
 }
 ```
 
-Once you call `Connection.connect` new file (mssql_debug_`timestamp`.log) is created in you current working directory. It logs all TDS traffic between your app and SQL Server. Logs should look like this:
+Attach `debug` event handler to connection pool.
+
+```javascript
+const pool = new sql.ConnectionPool(config)
+pool.on('debug', (connection, message) => {
+    console.log(message)
+})
+pool.connect()
+```
+
+It logs all TDS traffic between your app and SQL Server. Logs should look like this:
 
 ```
 connected to 192.168.5.130:1433
