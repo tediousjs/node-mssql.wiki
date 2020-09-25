@@ -13,7 +13,10 @@ First create configuration file `test/.mssql.json` with this content:
 	"user": "...",
 	"password": "...",
 	"server": "localhost",
-	"database": "master"
+	"database": "master",
+	"options": {
+		"encrypt": false
+	}
 }
 ```
 
