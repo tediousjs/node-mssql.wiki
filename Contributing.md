@@ -31,5 +31,5 @@ To run specific integration tests, use:
 ```shell
 npm run-script test-tedious
 npm run-script test-msnodesqlv8
-npm run-script cli
+npm run-script test-cli
 ```
